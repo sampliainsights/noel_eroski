@@ -1,0 +1,2113 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOEL Eroski Artea — Resultados de encuesta — Samplia</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0 }
+
+    /* ══════════════════════════════════════════
+       DESIGN TOKENS – Light Mode
+    ══════════════════════════════════════════ */
+    :root {
+      /* Brand */
+      --brand:        #C73346;
+      --brand-dark:   #A01525;
+      --brand-light:  #F1D8DE;
+      --brand-muted:  rgba(199,51,70,.10);
+      --brand-muted2: rgba(199,51,70,.18);
+
+      /* Surfaces */
+      --bg:           #F4F5F7;
+      --bg-card:      #FFFFFF;
+      --bg-sidebar:   #FFFFFF;
+      --bg-hover:     #F9FAFB;
+      --bg-input:     #F4F5F7;
+
+      /* Borders */
+      --border:       rgba(0,0,0,.08);
+      --border-md:    rgba(0,0,0,.12);
+
+      /* Text */
+      --txt-1:        #111827;
+      --txt-2:        #4B5563;
+      --txt-3:        #9CA3AF;
+      --txt-inv:      #FFFFFF;
+
+      /* Semantic */
+      --green:        #059669;
+      --green-bg:     rgba(5,150,105,.10);
+      --amber:        #D97706;
+      --amber-bg:     rgba(217,119,6,.10);
+      --blue:         #1D4ED8;
+      --blue-bg:      rgba(29,78,216,.10);
+      --red:          #DC2626;
+      --red-bg:       rgba(220,38,38,.10);
+
+      /* Shadows */
+      --sh-xs: 0 1px 2px rgba(0,0,0,.05);
+      --sh-sm: 0 1px 3px rgba(0,0,0,.07), 0 1px 2px rgba(0,0,0,.04);
+      --sh-md: 0 4px 12px rgba(0,0,0,.08), 0 2px 4px rgba(0,0,0,.04);
+      --sh-lg: 0 10px 32px rgba(0,0,0,.10), 0 4px 8px rgba(0,0,0,.04);
+
+      /* Radii */
+      --r-xs: 5px; --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-xl: 20px; --r-full: 999px;
+
+      /* Layout */
+      --sidebar-w: 240px;
+      --nav-h:     56px;
+      --content-gap: 16px;
+
+      /* Transitions */
+      --tr: 0.18s ease;
+    }
+
+    /* ── Dark Mode ── */
+    [data-theme="dark"] {
+      --bg:           #0F1117;
+      --bg-card:      #1A1D27;
+      --bg-sidebar:   #13151E;
+      --bg-hover:     #22263A;
+      --bg-input:     #22263A;
+      --border:       rgba(255,255,255,.07);
+      --border-md:    rgba(255,255,255,.12);
+      --txt-1:        #F1F5F9;
+      --txt-2:        #94A3B8;
+      --txt-3:        #475569;
+      --sh-xs: 0 1px 2px rgba(0,0,0,.3);
+      --sh-sm: 0 1px 3px rgba(0,0,0,.4), 0 1px 2px rgba(0,0,0,.2);
+      --sh-md: 0 4px 12px rgba(0,0,0,.4), 0 2px 4px rgba(0,0,0,.2);
+      --sh-lg: 0 10px 32px rgba(0,0,0,.5), 0 4px 8px rgba(0,0,0,.2);
+      --brand-muted:  rgba(199,51,70,.15);
+      --brand-muted2: rgba(199,51,70,.25);
+      --brand-light:  rgba(199,51,70,.20);
+      --green-bg:     rgba(5,150,105,.15);
+      --amber-bg:     rgba(217,119,6,.15);
+      --blue-bg:      rgba(29,78,216,.15);
+      --red-bg:       rgba(220,38,38,.15);
+    }
+
+    /* ══════════════════════════════════════════
+       BASE
+    ══════════════════════════════════════════ */
+    html { font-size: 15px; scroll-behavior: smooth }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: var(--txt-1);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      transition: background var(--tr), color var(--tr);
+    }
+
+    /* ══════════════════════════════════════════
+       SCROLL PROGRESS
+    ══════════════════════════════════════════ */
+    #scrollProgress {
+      position: fixed; top: 0; left: 0; width: 0%; height: 3px;
+      background: linear-gradient(90deg, var(--brand), #e05060);
+      z-index: 3000; transition: width .1s linear;
+      border-radius: 0 2px 2px 0;
+    }
+
+    /* ══════════════════════════════════════════
+       LAYOUT SHELL
+    ══════════════════════════════════════════ */
+    .shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ══════════════════════════════════════════
+       SIDEBAR
+    ══════════════════════════════════════════ */
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      display: flex;
+      flex-direction: column;
+      z-index: 200;
+      transition: background var(--tr), border-color var(--tr), transform .25s ease;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    .sidebar-logo-area {
+      padding: 20px 20px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sidebar-logo {
+      height: 28px;
+    }
+
+    .logo-light { display: block }
+    .logo-dark  { display: none  }
+    [data-theme="dark"] .logo-light { display: none  }
+    [data-theme="dark"] .logo-dark  { display: block }
+
+    .sidebar-campaign {
+      margin: 16px 16px 0;
+      background: var(--brand-muted);
+      border: 1px solid var(--brand-muted2);
+      border-radius: var(--r-md);
+      padding: 12px 14px;
+    }
+    .sidebar-campaign-label {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--brand);
+      margin-bottom: 6px;
+    }
+    .sidebar-campaign-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--txt-1);
+      line-height: 1.3;
+    }
+    .sidebar-campaign-sub {
+      font-size: 11px;
+      color: var(--txt-2);
+      margin-top: 4px;
+    }
+    .sidebar-campaign-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-md);
+    }
+    .sc-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10.5px;
+      color: var(--txt-2);
+    }
+    .sc-meta-row svg { flex-shrink: 0; opacity: .6 }
+
+    /* Nav sections */
+    .sidebar-nav {
+      padding: 16px 12px;
+      flex: 1;
+    }
+    .sidebar-nav-section {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--txt-3);
+      padding: 0 8px;
+      margin: 16px 0 6px;
+    }
+    .sidebar-nav-section:first-child { margin-top: 0; }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: var(--r-sm);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--txt-2);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background var(--tr), color var(--tr);
+      position: relative;
+    }
+    .nav-item:hover {
+      background: var(--bg-hover);
+      color: var(--txt-1);
+    }
+    .nav-item.active {
+      background: var(--brand-muted);
+      color: var(--brand);
+      font-weight: 600;
+    }
+    .nav-item.active::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 50%;
+      transform: translateY(-50%);
+      width: 3px; height: 16px;
+      background: var(--brand);
+      border-radius: 2px;
+    }
+    .nav-item svg { flex-shrink: 0; opacity: .7 }
+    .nav-item.active svg { opacity: 1 }
+
+    /* Sidebar bottom */
+    .sidebar-bottom {
+      padding: 12px 16px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* ══════════════════════════════════════════
+       MAIN CONTENT AREA
+    ══════════════════════════════════════════ */
+    .main-area {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ══════════════════════════════════════════
+       TOP BAR
+    ══════════════════════════════════════════ */
+    .topbar {
+      height: var(--nav-h);
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      transition: background var(--tr), border-color var(--tr);
+      gap: 16px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .topbar-breadcrumb {
+      font-size: 12px;
+      color: var(--txt-2);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .topbar-breadcrumb strong {
+      color: var(--txt-1);
+      font-weight: 600;
+    }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    /* Live badge */
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: .02em;
+      color: var(--brand);
+      background: var(--brand-muted);
+      padding: 4px 10px;
+      border-radius: var(--r-full);
+      border: 1px solid var(--brand-muted2);
+    }
+    .live-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--brand);
+      animation: pulse 1.6s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.7)} }
+
+    .last-update {
+      font-size: 11px;
+      color: var(--txt-3);
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+      transition: color var(--tr);
+    }
+    .last-update:hover { color: var(--txt-2) }
+
+    /* Dark mode toggle */
+    .theme-toggle {
+      width: 36px; height: 36px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border-md);
+      background: var(--bg-input);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--txt-2);
+      transition: background var(--tr), color var(--tr), border-color var(--tr);
+    }
+    .theme-toggle:hover {
+      background: var(--bg-hover);
+      color: var(--txt-1);
+    }
+    .icon-sun, .icon-moon { display: none }
+    [data-theme="light"] .icon-sun { display: block }
+    [data-theme="dark"]  .icon-moon { display: block }
+
+    /* Download PDF btn */
+    .btn-pdf {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--txt-1);
+      color: var(--txt-inv);
+      font-family: 'Poppins', sans-serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: var(--r-full);
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .2s, transform .15s, box-shadow .15s;
+      box-shadow: var(--sh-sm);
+    }
+    .btn-pdf:hover {
+      background: var(--brand);
+      transform: translateY(-1px);
+      box-shadow: var(--sh-md);
+    }
+    @keyframes spin { from{transform:rotate(0)} to{transform:rotate(360deg)} }
+
+    /* ══════════════════════════════════════════
+       PAGE CONTENT
+    ══════════════════════════════════════════ */
+    .page-content {
+      padding: 24px;
+      max-width: 1200px;
+    }
+
+    /* ══════════════════════════════════════════
+       SECTION HEADERS
+    ══════════════════════════════════════════ */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 32px 0 14px;
+    }
+    .section-header:first-child { margin-top: 0 }
+    .section-accent {
+      width: 3px; height: 18px;
+      background: var(--brand);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .section-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .10em;
+      text-transform: uppercase;
+      color: var(--txt-3);
+    }
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ══════════════════════════════════════════
+       KPI CARDS
+    ══════════════════════════════════════════ */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--content-gap);
+      margin-bottom: var(--content-gap);
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      padding: 16px 16px 14px;
+      box-shadow: var(--sh-sm);
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow var(--tr), transform var(--tr), background var(--tr), border-color var(--tr);
+    }
+    .kpi-card:hover {
+      box-shadow: var(--sh-md);
+      transform: translateY(-2px);
+    }
+    .kpi-card-accent {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      border-radius: var(--r-xl) var(--r-xl) 0 0;
+    }
+    .kpi-icon {
+      width: 30px; height: 30px;
+      border-radius: var(--r-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      top: 16px; right: 16px;
+    }
+    .kpi-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--txt-3);
+      margin-bottom: 6px;
+    }
+    .kpi-value {
+      font-size: clamp(26px, 3vw, 36px);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      line-height: 1;
+    }
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--txt-2);
+      margin-top: 6px;
+    }
+    .bench-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--r-full);
+      margin-top: 6px;
+    }
+    .bench-tag.up   { background: var(--green-bg); color: var(--green) }
+    .bench-tag.down { background: var(--red-bg);   color: var(--red) }
+    .bench-tag.neutral { background: var(--bg-input); color: var(--txt-3) }
+
+    /* ══════════════════════════════════════════
+       FILTER BAR
+    ══════════════════════════════════════════ */
+    .filter-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: var(--content-gap);
+      box-shadow: var(--sh-xs);
+      position: sticky;
+      top: calc(var(--nav-h) + 8px);
+      z-index: 90;
+      transition: background var(--tr), border-color var(--tr), box-shadow var(--tr);
+    }
+    .filter-bar.is-sticky {
+      box-shadow: var(--sh-sm);
+    }
+    .filter-label-text {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: var(--txt-3);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .filter-sep {
+      width: 1px;
+      height: 18px;
+      background: var(--border-md);
+      flex-shrink: 0;
+    }
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .filter-group-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--txt-3);
+      white-space: nowrap;
+    }
+    .filter-select {
+      font-family: 'Poppins', sans-serif;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--txt-1);
+      background: var(--bg-input);
+      border: 1px solid var(--border-md);
+      border-radius: var(--r-full);
+      padding: 5px 26px 5px 11px;
+      appearance: none;
+      outline: none;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath fill='%239CA3AF' d='M5 7L1 3h8z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 9px center;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .filter-select:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px var(--brand-muted);
+    }
+    .filter-count {
+      font-size: 10px;
+      color: var(--txt-3);
+      margin-left: auto;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ══════════════════════════════════════════
+       CARDS
+    ══════════════════════════════════════════ */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      box-shadow: var(--sh-sm);
+      overflow: hidden;
+      transition: background var(--tr), border-color var(--tr);
+    }
+    .card-inner {
+      padding: 20px;
+    }
+    .card-header {
+      margin-bottom: 16px;
+    }
+    .card-label {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--txt-3);
+      margin-bottom: 4px;
+    }
+    .card-question {
+      font-size: 12.5px;
+      color: var(--txt-2);
+      line-height: 1.5;
+      font-weight: 500;
+    }
+
+    /* ══════════════════════════════════════════
+       CHART HEIGHTS
+    ══════════════════════════════════════════ */
+    .chart-wrap { position: relative; width: 100% }
+    .h110  { height: clamp(90px,12vw,110px) }
+    .h140  { height: clamp(110px,16vw,140px) }
+    .h180  { height: clamp(140px,20vw,180px) }
+    .h220  { height: clamp(160px,22vw,220px) }
+    .h260  { height: clamp(180px,26vw,260px) }
+    .h300  { height: clamp(200px,30vw,300px) }
+
+    /* ══════════════════════════════════════════
+       GRIDS
+    ══════════════════════════════════════════ */
+    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--content-gap) }
+    .g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--content-gap) }
+
+    /* Same height inside rows: cards in .g2 / .g3 stretch */
+    .g2 > *, .g3 > * { display: flex; flex-direction: column; }
+    .g2 > * .card, .g3 > * .card { flex: 1; display: flex; flex-direction: column; }
+    .g2 > * .card .card-inner, .g3 > * .card .card-inner { flex: 1; display: flex; flex-direction: column; }
+    .g2 > * .card .chart-wrap, .g3 > * .card .chart-wrap { flex: 1; min-height: 180px; }
+
+    /* ══════════════════════════════════════════
+       MINI STATS (inside cards)
+    ══════════════════════════════════════════ */
+    .mini-stat {
+      background: var(--bg-input);
+      border-radius: var(--r-md);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: background var(--tr);
+    }
+    .mini-label {
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      color: var(--txt-3);
+    }
+    .mini-value {
+      font-size: clamp(15px,2vw,19px);
+      font-weight: 800;
+      letter-spacing: -.02em;
+      color: var(--txt-1);
+    }
+    .mini-value.brand  { color: var(--brand) }
+    .mini-value.green  { color: var(--green) }
+    .mini-value.amber  { color: var(--amber) }
+    .mini-value.blue   { color: var(--blue) }
+
+    /* ══════════════════════════════════════════
+       SATISFACTION BADGES
+    ══════════════════════════════════════════ */
+    .sat-badge-panel {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+    .sat-badge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 14px 16px;
+      border-radius: var(--r-lg);
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      font-size: 11px;
+      font-weight: 600;
+      box-shadow: var(--sh-xs);
+      flex: 1;
+      min-width: 90px;
+      text-align: center;
+      transition: transform var(--tr);
+    }
+    .sat-badge:hover { transform: translateY(-2px) }
+    .sat-badge .sat-pct {
+      font-size: clamp(20px,2.8vw,28px);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      line-height: 1;
+    }
+    .sat-badge .sat-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--txt-2);
+      margin-top: 2px;
+    }
+
+    /* ══════════════════════════════════════════
+       LEADERBOARD
+    ══════════════════════════════════════════ */
+    .leaderboard { display: flex; flex-direction: column }
+    .lb-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .lb-item:last-child { border-bottom: none }
+    .lb-medal { font-size: 18px; flex-shrink: 0; width: 26px; text-align: center }
+    .lb-rank-num {
+      width: 26px;
+      text-align: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--txt-3);
+      flex-shrink: 0;
+    }
+    .lb-body { flex: 1; min-width: 0 }
+    .lb-label-wrap {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--txt-1);
+      margin-bottom: 5px;
+      line-height: 1.4;
+    }
+    .lb-bar-track {
+      height: 4px;
+      background: var(--bg-input);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .lb-bar-fill {
+      height: 100%;
+      border-radius: 2px;
+      transition: width .6s ease;
+    }
+    .lb-pct {
+      font-size: 12.5px;
+      font-weight: 800;
+      min-width: 38px;
+      text-align: right;
+      letter-spacing: -.02em;
+    }
+    .lb-top3-header, .lb-rest-header {
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--txt-3);
+      padding: 8px 0 4px;
+    }
+    .lb-rest-header {
+      margin-top: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ══════════════════════════════════════════
+       NPS
+    ══════════════════════════════════════════ */
+    .nps-wrap { display: flex; flex-direction: column; gap: 18px }
+    .nps-top-row {
+      display: grid;
+      grid-template-columns: auto 1fr 1fr 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+    .nps-score-card {
+      background: linear-gradient(145deg, #1e3a8a, #1d4ed8);
+      border-radius: var(--r-lg);
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 130px;
+      box-shadow: 0 4px 16px rgba(29,78,216,.35);
+    }
+    .nps-score-card-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.7);
+      margin-bottom: 4px;
+    }
+    .nps-score-big {
+      font-size: clamp(44px,6vw,60px);
+      font-weight: 800;
+      letter-spacing: -.05em;
+      line-height: 1;
+      color: #fff;
+    }
+    .nps-score-label {
+      font-size: 9.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: rgba(255,255,255,.6);
+      text-align: center;
+      margin-top: 5px;
+    }
+    .nps-minicards { display: contents }
+    .nps-minicard {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 8px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      flex: 1;
+      transition: background var(--tr);
+    }
+    .nps-minicard-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--txt-3);
+    }
+    .nps-minicard-val {
+      font-size: clamp(18px,3vw,24px);
+      font-weight: 800;
+      letter-spacing: -.03em;
+      line-height: 1.1;
+    }
+    .nps-minicard-sub { font-size: 9.5px; color: var(--txt-3) }
+    .nps-bar-track {
+      height: 12px;
+      border-radius: var(--r-full);
+      overflow: hidden;
+      display: flex;
+      background: var(--bg-input);
+    }
+    .nps-bar-seg { height: 100%; transition: width .6s ease; min-width: 0 }
+    .nps-bar-labels { display: flex; justify-content: space-between; margin-top: 6px }
+    .nps-bar-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--txt-2);
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    .nps-bar-lbl-pct { font-size: 13px; font-weight: 800; display: block }
+
+    /* ══════════════════════════════════════════
+       MINICARD INLINE
+    ══════════════════════════════════════════ */
+    .minicard-inline {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      padding: 18px 20px;
+      box-shadow: var(--sh-sm);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 12px;
+    }
+    .minicard-inline-accent {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+    }
+    .minicard-inline-val {
+      font-size: clamp(28px,4vw,42px);
+      font-weight: 800;
+      letter-spacing: -.05em;
+      line-height: 1;
+    }
+    .minicard-inline-info { flex: 1 }
+    .minicard-inline-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--txt-3);
+      margin-bottom: 4px;
+    }
+    .minicard-inline-sub {
+      font-size: 12px;
+      color: var(--txt-2);
+    }
+
+    /* ══════════════════════════════════════════
+       WAFFLE
+    ══════════════════════════════════════════ */
+    .waffle-wrap { display: grid; grid-template-columns: 1fr; gap: 10px }
+    .waffle-legend { display: flex; gap: 10px; flex-wrap: wrap }
+    .waffle-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--txt-2);
+    }
+    .waffle-legend-swatch {
+      width: 10px; height: 10px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+    .waffle-grid {
+      display: grid;
+      grid-template-columns: repeat(20, minmax(0, 1fr));
+      gap: 3px;
+      width: 100%;
+    }
+    .waffle-cell {
+      aspect-ratio: 1;
+      border-radius: 3px;
+      background: var(--bg-input);
+    }
+
+    /* ══════════════════════════════════════════
+       PRICE CHART
+    ══════════════════════════════════════════ */
+    .price-mode-badge {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      background: var(--brand-muted);
+      color: var(--brand);
+      border: 1px solid var(--brand-muted2);
+      border-radius: var(--r-full);
+      padding: 6px 12px;
+      margin-bottom: 12px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .price-mode-label {
+      color: var(--txt-3);
+      font-size: 9.5px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .price-mode-value { font-size: 14px; font-weight: 800 }
+    .price-mode-share { color: var(--txt-2); font-weight: 600 }
+
+    /* ══════════════════════════════════════════
+       COLORED LEGEND
+    ══════════════════════════════════════════ */
+    .colored-legend {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .colored-legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--txt-2);
+    }
+    .colored-legend-dot {
+      width: 10px; height: 10px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    /* ══════════════════════════════════════════
+       INSIGHTS
+    ══════════════════════════════════════════ */
+    .insight-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--content-gap);
+    }
+    .insight-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      padding: 20px;
+      box-shadow: var(--sh-sm);
+      transition: box-shadow var(--tr), transform var(--tr), background var(--tr);
+    }
+    .insight-card:hover {
+      box-shadow: var(--sh-md);
+      transform: translateY(-2px);
+    }
+    .insight-icon {
+      width: 36px; height: 36px;
+      border-radius: var(--r-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--brand-muted);
+      color: var(--brand);
+      margin-bottom: 12px;
+    }
+    .insight-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      margin-bottom: 7px;
+      color: var(--txt-1);
+    }
+    .insight-body {
+      font-size: 12px;
+      line-height: 1.7;
+      color: var(--txt-2);
+    }
+    .insight-body strong { color: var(--brand); font-weight: 700 }
+
+    /* ══════════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════════ */
+    .page-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    .footer-info {
+      font-size: 11px;
+      color: var(--txt-3);
+    }
+    .btn-eval {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(to right, #C73346 0%, #e05878 35%, #ff8fa3 50%, #e05878 65%, #C73346 100%);
+      background-size: 200% auto;
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: var(--r-full);
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 2px 12px rgba(199,51,70,.45);
+      transition: transform .15s, box-shadow .15s;
+      animation: evalShimmer 4s ease-in-out infinite;
+    }
+    .btn-eval:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 18px rgba(199,51,70,.6);
+      animation-play-state: paused;
+    }
+    @keyframes evalShimmer {
+      0%   { background-position: 100% center }
+      50%  { background-position:   0% center }
+      100% { background-position: 100% center }
+    }
+
+    /* ══════════════════════════════════════════
+       ERROR BANNER
+    ══════════════════════════════════════════ */
+    #dataBanner {
+      position: fixed;
+      bottom: 20px;
+      left: calc(var(--sidebar-w) + 20px);
+      z-index: 999;
+      background: #1a1a2e;
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 12px 18px;
+      border-radius: var(--r-xl);
+      box-shadow: var(--sh-lg);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: 92vw;
+    }
+
+    /* ══════════════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════════════ */
+    @media (max-width:1100px) {
+      :root { --sidebar-w: 200px }
+    }
+    @media (max-width:900px) {
+      .kpi-grid { grid-template-columns: repeat(2,1fr) }
+      .g3 { grid-template-columns: 1fr 1fr }
+    }
+    @media (max-width:768px) {
+      :root { --sidebar-w: 0px }
+      .sidebar { transform: translateX(-100%); width: 240px }
+      .sidebar.open { transform: translateX(0) }
+      .main-area { margin-left: 0 }
+      .g2, .g3 { grid-template-columns: 1fr }
+      .topbar { padding: 0 16px }
+      .page-content { padding: 16px }
+      #dataBanner { left: 16px }
+    }
+    @media (max-width:520px) {
+      .kpi-grid { grid-template-columns: 1fr 1fr }
+      .insight-grid { grid-template-columns: 1fr }
+      .sat-badge { min-width: 75px; padding: 10px 10px }
+    }
+
+    /* ══════════════════════════════════════════
+       MISC UTILITIES
+    ══════════════════════════════════════════ */
+    .row-gap { margin-bottom: var(--content-gap) }
+  </style>
+</head>
+<body>
+  <div id="scrollProgress"></div>
+
+  <div class="shell">
+
+    <!-- ══ SIDEBAR ══ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo-area">
+        <img class="sidebar-logo logo-light" src="https://drive.google.com/thumbnail?id=1xu7nyleDITYxwDFfIRe_aUMpWSTj68hq&sz=w400" alt="Samplia" />
+        <img class="sidebar-logo logo-dark"  src="https://drive.google.com/thumbnail?id=1jc3npYQAVXfaysHnj7pirLKXeV5KKiGs&sz=w400"  alt="Samplia" />
+      </div>
+
+      <div class="sidebar-campaign">
+        <div class="sidebar-campaign-label">Campaña</div>
+        <div class="sidebar-campaign-title">Noel Delizias al Corte</div>
+        <div class="sidebar-campaign-sub">Encuesta post-sampling</div>
+        <div class="sidebar-campaign-meta">
+          <div class="sc-meta-row">
+            <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Eroski Artea · Leioa
+          </div>
+          <div class="sc-meta-row">
+            <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            20/04/2026 – 05/05/2026
+          </div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-nav-section">Filtros activos</div>
+        <div style="padding:0 8px;">
+          <div style="margin-bottom:8px;">
+            <div class="filter-group-label" style="font-size:10px;margin-bottom:4px;">Género</div>
+            <select class="filter-select" id="fGender" style="width:100%;border-radius:var(--r-sm);">
+              <option value="">Todos</option>
+              <option value="F">Femenino</option>
+              <option value="M">Masculino</option>
+            </select>
+          </div>
+          <div>
+            <div class="filter-group-label" style="font-size:10px;margin-bottom:4px;">Grupo de edad</div>
+            <select class="filter-select" id="fAge" style="width:100%;border-radius:var(--r-sm);">
+              <option value="">Todas</option>
+              <option value="18-24">18-24</option>
+              <option value="25-34">25-34</option>
+              <option value="35-44">35-44</option>
+              <option value="45-54">45-54</option>
+              <option value="55-64">55-64</option>
+              <option value="65+">65+</option>
+            </select>
+          </div>
+          <div style="margin-top:10px;font-size:10px;color:var(--txt-3)" id="sidebarFilterCount"></div>
+        </div>
+
+        <div class="sidebar-nav-section" style="margin-top:20px;">Informe</div>
+        <a class="nav-item active" href="#kpis">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Resumen KPIs
+        </a>
+        <a class="nav-item" href="#demograficos">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Demográficos
+        </a>
+        <a class="nav-item" href="#experiencia">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Experiencia
+        </a>
+        <a class="nav-item" href="#insights">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Insights
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom"></div>
+    </aside>
+
+    <!-- ══ MAIN AREA ══ -->
+    <div class="main-area">
+
+      <!-- TOP BAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="topbar-breadcrumb">
+            Samplia &rsaquo; Campañas &rsaquo; <strong>Noel Delizias al Corte</strong>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="theme-toggle" id="themeToggle" title="Cambiar tema">
+            <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <div class="live-badge">
+            <div class="live-dot"></div>En vivo
+          </div>
+          <span class="last-update" id="lastUpdate" title="Haz clic para recargar">Cargando…</span>
+          <button class="btn-pdf" id="downloadPdfBtn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Exportar PDF
+          </button>
+          <a href="https://sampliainsights.github.io/samplia-evaluacion/" target="_blank" class="btn-eval">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            Evaluación de Satisfacción
+          </a>
+        </div>
+      </header>
+
+      <!-- PAGE CONTENT -->
+      <main class="page-content">
+
+        <!-- ── KPIs ── -->
+        <div id="kpis" style="scroll-margin-top:72px;">
+          <div class="section-header">
+            <div class="section-accent"></div>
+            <div class="section-title">Resumen ejecutivo</div>
+            <div class="section-line"></div>
+          </div>
+
+          <div class="kpi-grid row-gap">
+            <div class="kpi-card">
+              <div class="kpi-card-accent" style="background:linear-gradient(90deg,var(--brand),#e05070);"></div>
+              <div class="kpi-icon" style="background:var(--brand-muted);color:var(--brand);">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <div class="kpi-label">Encuestados</div>
+              <div class="kpi-value" id="kpiTotal">—</div>
+              <div class="kpi-sub" id="kpiTotalSub">respondieron la encuesta</div>
+            </div>
+            <div class="kpi-card" id="kpiKnewCard" style="display:none;">
+              <div class="kpi-card-accent" style="background:linear-gradient(90deg,#005880,#0077a8);"></div>
+              <div class="kpi-icon" style="background:rgba(0,88,128,.10);color:#005880;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </div>
+              <div class="kpi-label">Conocimiento previo</div>
+              <div class="kpi-value" id="kpiKnew" style="color:#005880;">—</div>
+              <div class="kpi-sub">No conocían el producto</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-card-accent" style="background:linear-gradient(90deg,var(--green),#34d399);"></div>
+              <div class="kpi-icon" style="background:var(--green-bg);color:var(--green);">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              </div>
+              <div class="kpi-label">Compradores Potenciales</div>
+              <div class="kpi-value" style="color:var(--green);" id="kpiCompra">—</div>
+              <div class="kpi-sub">"Sí, lo compraré"</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-card-accent" style="background:linear-gradient(90deg,var(--amber),#fbbf24);"></div>
+              <div class="kpi-icon" style="background:var(--amber-bg);color:var(--amber);">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <div class="kpi-label">Valoración media</div>
+              <div class="kpi-value" style="color:var(--amber);" id="kpiScore">—</div>
+              <div id="kpiBenchScore"></div>
+              <div class="kpi-sub">Impresión general /10</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-card-accent" style="background:linear-gradient(90deg,#1e3a8a,#1d4ed8);"></div>
+              <div class="kpi-icon" style="background:rgba(29,78,216,.10);color:#1d4ed8;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <div class="kpi-label">NPS</div>
+              <div class="kpi-value" style="color:#1d4ed8;" id="kpiNPS">—</div>
+              <div id="kpiNPSAvg"></div>
+              <div class="kpi-sub">Promotores − Detractores</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── DEMOGRAPHICS ── -->
+        <div id="demograficos" style="scroll-margin-top:72px;">
+          <div class="section-header">
+            <div class="section-accent"></div>
+            <div class="section-title">Demográficos</div>
+            <div class="section-line"></div>
+          </div>
+
+          <div class="g2 row-gap">
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-header">
+                  <div class="card-label">Género</div>
+                  <h3 class="card-question">Distribución por género</h3>
+                </div>
+                <div class="chart-wrap h220"><canvas id="chartGenero"></canvas></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-header">
+                  <div class="card-label">Edad</div>
+                  <h3 class="card-question">Distribución por grupo de edad</h3>
+                </div>
+                <div style="display:flex;gap:12px;align-items:flex-start;flex:1;">
+                  <div style="display:flex;flex-direction:column;gap:8px;min-width:86px;flex-shrink:0;">
+                    <div class="mini-stat">
+                      <div class="mini-label">Promedio</div>
+                      <div class="mini-value brand" id="edadMediaValue">—</div>
+                    </div>
+                    <div class="mini-stat">
+                      <div class="mini-label">Moda</div>
+                      <div class="mini-value brand" id="edadModaValue">—</div>
+                    </div>
+                  </div>
+                  <div class="chart-wrap h220" style="flex:1;min-width:0;"><canvas id="chartEdad"></canvas></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── PRODUCT EXPERIENCE ── -->
+        <div id="experiencia" style="scroll-margin-top:72px;">
+          <div class="section-header">
+            <div class="section-accent"></div>
+            <div class="section-title">Experiencia con el producto</div>
+            <div class="section-line"></div>
+          </div>
+          <div id="dynamicCharts"></div>
+        </div>
+
+        <!-- ── INSIGHTS ── -->
+        <div id="insights" style="scroll-margin-top:72px;">
+          <div class="section-header">
+            <div class="section-accent"></div>
+            <div class="section-title">Insights de negocio</div>
+            <div class="section-line"></div>
+          </div>
+          <div class="insight-grid row-gap" id="insightsContainer"></div>
+        </div>
+
+        <!-- ── FOOTER ── -->
+        <div class="page-footer">
+          <span class="footer-info" id="footerInfo">Total encuestados: — · Campaña 20/04/2026 – 05/05/2026</span>
+          <a href="https://sampliainsights.github.io/samplia-evaluacion/" target="_blank" class="btn-eval" style="display:none">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            Evalúa tu experiencia con Samplia
+          </a>
+        </div>
+
+      </main>
+    </div><!-- /main-area -->
+  </div><!-- /shell -->
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-datalabels/2.2.0/chartjs-plugin-datalabels.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <script>
+    Chart.defaults.font.family = "'Poppins', sans-serif";
+
+    // ── THEME TOGGLE ──
+    const themeToggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+    const savedTheme = localStorage.getItem('samplia-theme') || 'light';
+    html.setAttribute('data-theme', savedTheme);
+    themeToggle.addEventListener('click', () => {
+      const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('samplia-theme', next);
+      // Re-render charts with new colors after theme change
+      setTimeout(() => { if (allRows.length > 0) render(getFiltered()); }, 50);
+    });
+
+    // ── ACTIVE NAV on SCROLL ──
+    const sections = ['kpis','demograficos','experiencia','insights'];
+    const navItems = document.querySelectorAll('.nav-item[href^="#"]');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          navItems.forEach(n => {
+            n.classList.toggle('active', n.getAttribute('href') === '#'+e.target.id);
+          });
+        }
+      });
+    }, { threshold: 0.25, rootMargin: '-70px 0px -60% 0px' });
+    sections.forEach(id => { const el = document.getElementById(id); if (el) obs.observe(el); });
+
+    // ── CONFIG ──
+    const GSHEET_PUB_KEY = '2PACX-1vQdt7s3Fz6cL3V7FMiMbQ27Z0n5gNhXBcXPzoe11cVOglx_jG23WQeTxZ80CtKBMgdiJDlrRZ5LNQvi';
+    const GSHEET_GID     = '1126037630';
+    const CSV_URL   = `https://docs.google.com/spreadsheets/d/e/${GSHEET_PUB_KEY}/pub?output=csv&gid=${GSHEET_GID}`;
+    const GVIZ_URL  = `https://docs.google.com/spreadsheets/d/e/${GSHEET_PUB_KEY}/gviz/tq?gid=${GSHEET_GID}`;
+    const PUBHTML_URL = `https://docs.google.com/spreadsheets/d/e/${GSHEET_PUB_KEY}/pubhtml?gid=${GSHEET_GID}&single=true`;
+    const BENCH_SCORE = 8.2;
+
+    let allRows = [], allHeaders = [], charts = {};
+    let COL = {};
+    let _diagHeaders = [];
+    let _colMatchLog = [];
+    let _connStatus = { ok: false, strategy: '', rows: 0, errors: [] };
+
+    // ── PALETTES ──
+    const AZURE  = ['#C73346','#d43a4a','#e05060','#eb7080','#f5a0a8','#fac8cc','#8c1020','#a01525'];
+    const GREENS = ['#059669','#34d399','#6ee7b7'];
+    const MEDAL_COLORS = ['#D4AF37','#A8A9AD','#CD7F32'];
+    const CONTRAST = ['#C73346','#1D4ED8','#059669','#D97706','#7C3AED','#0F766E','#DB2777','#111827'];
+
+    // ── QUESTION DEFINITIONS ──
+    const QUESTIONS = [
+      { col:'nF2O0f0EQs9sMfk9VaHr', title:'¿Con qué frecuencia consumes Jamón cocido?', type:'hbar_ordered', order:['Todos o casi todos los días','Un par de veces por semana','Una vez por semana','Un par de veces al mes','De vez en cuando','Nunca o casi nunca'], dynamicHeight:true, heightOffset:2 },
+      { col:'iTp7qeLMZ5rmrWXjAQnK', title:'Antes de obtener la muestra, ¿Conocías este producto?', type:'minicard', matchFn: v => norm(v).includes('no los conocia')||norm(v).includes('no los conocía')||norm(v)==='no', label:'No conocían el producto', sub:'respondieron "No los conocía."', color:'var(--blue)', hidden:true },
+      { col:'18N5CGMfcrZ6Q4dxLtbY', title:'Antes de esta acción, ¿Habías probado alguno de los productos de la gama Delizias de Noel?', type:'hbar_ordered', order:['Seguro que sí','Probablemente sí','Probablemente no','Seguro que no'], colors:['#C73346','#d43a4a','#e05060','#eb7080'], dynamicHeight:true },
+      { col:'1tLDRYqw3SY7M1OXXngO', title:'¿Cómo has consumido el Jamón Cocido Delizias que has recibido con Samplia?', type:'hbar_ordered', order:['Sí lo compraré','Aún no lo sé','No lo compraré'], colors:['#C73346','#d43a4a','#e05060'] },
+      { col:'UhnpxMkuZfVv8kHzb1td', title:'Tras probar el producto, ¿Cuál es tu impresión general?', type:'score_vbar', hideFooter:true },
+      { col:'RdTe05CrUHBDuXfrITNo', title:'¿Qué te ha parecido su sabor?', type:'score_vbar', hideFooter:true },
+      { col:'Ip6bjRkZzC3bfQZPYUA7', title:'¿Qué es lo que más te ha gustado del producto?', type:'leaderboard_top3', showAllResponses:true, showPercentages:true },
+      { col:'Uk096EVv5StDMpbcyHba', title:'¿En qué momento consumirías principalmente este producto?', type:'hbar_ordered', order:['Desayuno','Comida','Snack/entre horas','Cena'] },
+      { col:'keryqoXmMXm4XHayCgKy', title:'¿Volverías a consumir este producto?', type:'hbar_ordered', order:['Seguro que sí','Probablemente sí','Probablemente no','Seguro que no'], colors:['#1e3a8a','#60a5fa','#f87171','#991b1b'], top2box:['Seguro que sí','Probablemente sí'], matchFn: v => { const l=norm(v); return l.includes('seguro que si')||l.includes('seguro que sí')||l.includes('probablemente si')||l.includes('probablemente sí'); }, label:'Volverían a consumirlo', sub:'respuestas "Seguro que sí" y "Probablemente sí"', color:'var(--green)' },
+      { col:'DVHHhn64oitUBuUZUkrz', title:'Pensando en este producto, ¿Cuánto estarías dispuesto/a a pagar por este pack de 120g?', type:'price_chart' },
+      { col:'0Re995B111cT5NvhnSmH', title:'¿Qué tan probable es que incluyas este producto en tu próxima compra?', type:'hbar_ordered', order:['Sí, lo compraré','Aún no lo sé','No lo compraré'], colors:['#1e3a8a','#9ca3af','#991b1b'] },
+      { col:'qF7O5bPtF8SBQw2F9LWv', title:'Si este producto costara 2,70€ ¿Lo comprarías?', type:'hbar_ordered', order:['Compradores Potenciales','Indecisos','No compradores'], colors:['#1e3a8a','#9ca3af','#991b1b'], labelWrap:12 },
+      { col:'Fnv0PsCyT4MkVu7HPORm', title:'¿Cuál de los siguientes factores sería el principal motivo por el que NO comprarías el Jamón Cocido Noel?', type:'leaderboard' },
+      { col:'IcCNJOGGDpz0XZEfFw0c', title:'¿Qué mejorarías del producto?', type:'leaderboard' },
+      { col:'knQhoUx1tLae14z5rny7', title:'¿Recomendarías a un amigo o familiar comprar este producto que has probado con Samplia?', type:'nps', npsLabel:'NPS Jamón Cocido Delizias' }
+    ];
+
+    // ── HELPERS ──
+    function destroyChart(id) { if (charts[id]) { charts[id].destroy(); delete charts[id]; } }
+    function pct(n,t) { return t>0 ? Math.round(n/t*100) : 0 }
+    function norm(v) { return (v||'').toString().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w\s,.]/g,' ').toLowerCase().replace(/\s+/g,' ').trim() }
+    const ES_STOPWORDS = new Set(['que','como','cual','cuales','cuando','donde','quien','quienes','por','para','con','sin','sobre','tras','antes','despues','después','del','de','la','las','el','los','un','una','unos','unas','y','o','u','en','al','a','se','es','son','ha','han','hace','hacia','este','esta','estos','estas','ese','esa','esos','esas','mi','mis','tu','tus','su','sus','lo','le','les','me','te','ya','si','sí']);
+    function keywordsFrom(title) { return norm(title||'').split(/\s+/).filter(w=>w.length>3&&!ES_STOPWORDS.has(w)) }
+    function getColData(rows,idx) { return idx>=0 ? rows.map(r=>(r[idx]||'').toString().trim()).filter(v=>v!=='') : [] }
+    function sortedEntries(map,max=20) { return Object.entries(map).sort((a,b)=>b[1]-a[1]).slice(0,max) }
+    function countSingle(arr) { const m={}; arr.forEach(v=>{const k=v.trim();if(k)m[k]=(m[k]||0)+1;}); return m }
+    function wrapLabel(str,max=22) {
+      if(str.length<=max) return str;
+      const words=str.split(' '); const lines=[]; let cur='';
+      for(const w of words){if((cur+' '+w).trim().length>max&&cur){lines.push(cur);cur=w;}else{cur=(cur+' '+w).trim();}}
+      if(cur)lines.push(cur); return lines;
+    }
+    function ageGroup(val) {
+      const v=(val||'').toString().trim();
+      const groups=['18-24','25-34','35-44','45-54','55-64','65+'];
+      const direct=groups.find(g=>v===g||v.replace(/\s/g,'').startsWith(g.replace(/\s/g,'')));
+      if(direct) return direct;
+      const n=parseInt(v);
+      if(isNaN(n)||n<0) return null;
+      if(n<=24)return'18-24';if(n<=34)return'25-34';if(n<=44)return'35-44';
+      if(n<=54)return'45-54';if(n<=64)return'55-64';return'65+';
+    }
+
+    // ── THEME-AWARE CHART COLORS ──
+    function getChartColors() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      return {
+        gridColor: isDark ? 'rgba(255,255,255,.06)' : 'rgba(0,0,0,.04)',
+        tickColor: isDark ? '#94A3B8' : '#6B7280',
+        tooltipBg: isDark ? '#1e2336' : '#0a0a0a',
+        dlColor:   isDark ? '#F1F5F9' : '#111827',
+        borderColor: isDark ? '#1A1D27' : '#ffffff'
+      };
+    }
+
+    // ── SATISFACTION GROUPING ──
+    function satisfactionGroup(v) {
+      const n=parseFloat(v);
+      if(!isNaN(n)&&n>=1){const max10=n>5?10:5;const val=max10===5?n*2:n;if(val>=9)return'Muy satisfechos';if(val>=7)return'Satisfechos';if(val>=5)return'Neutrales';return'No satisfechos';}
+      const l=norm(v);
+      if(l.includes('muy')&&(l.includes('bueno')||l.includes('satisfecho')||l.includes('buena')||l.includes('gustado')))return'Muy satisfechos';
+      if(l.includes('excelente')||l.includes('fantastico')||l.includes('magnifico'))return'Muy satisfechos';
+      if(l.includes('bueno')||l.includes('buena')||l.includes('bien')||l.includes('satisfecho')||l.includes('agradable'))return'Satisfechos';
+      if(l.includes('regular')||l.includes('normal')||l.includes('neutro')||l.includes('pasable'))return'Neutrales';
+      if(l.includes('malo')||l.includes('mala')||l.includes('insatisfecho'))return'No satisfechos';
+      return null;
+    }
+
+    // ── NPS GROUPING ──
+    function npsGroup(v) {
+      const l=norm(v); const n=parseFloat(v);
+      if(!isNaN(n)){if(n>=9)return'Promotor';if(n>=7)return'Pasivo';return'Detractor';}
+      if(l.includes('definitivamente si')||l.includes('definitivamente sí')||l.includes('seguro que si')||l.includes('seguro que sí')||l.includes('sin duda')||l.includes('totalmente'))return'Promotor';
+      if(l.includes('probablemente si')||l.includes('probablemente sí')||l.includes('posiblemente')||(l.includes('si')&&!l.includes('no')))return'Pasivo';
+      if(l.includes('probablemente no')||l.includes('poco probable')||l.includes('no estoy seguro'))return'Detractor';
+      if(l.includes('definitivamente no')||l.includes('seguro que no')||l.includes('nunca'))return'Detractor';
+      if(l==='no'||l==='si'||l==='sí')return l==='no'?'Detractor':'Promotor';
+      return null;
+    }
+
+    // ── PRICE SORT ──
+    function priceOrder(label) {
+      const l=norm(label);
+      if(l.includes('menos')||l.includes('< 2')||l.includes('1'))return 0;
+      const m=l.match(/(\d+[,.]?\d*)/g);
+      if(m&&m.length>0)return parseFloat(m[0].replace(',','.'));
+      if(l.includes('mas')||l.includes('más')||l.includes('>'))return 99;
+      if(l.includes('no pagaria')||l.includes('no pagaría')||l.includes('gratis'))return 100;
+      return 50;
+    }
+
+    // ── COMPRA COLOR ──
+    function getCompraColor(label) {
+      const l=norm(label);
+      if(l.includes('seguro que si')||l.includes('seguro que sí'))return'#1e3a8a';
+      if(l.includes('probablemente si')||l.includes('probablemente sí'))return'#60a5fa';
+      if(l.includes('probablemente no'))return'#fca5a5';
+      if(l.includes('seguro que no'))return'#991b1b';
+      return AZURE[0];
+    }
+
+    // ── COLUMN DETECTION ──
+    function detectColumns(headers) {
+      _diagHeaders=[...headers]; _colMatchLog=[]; COL={};
+      headers.forEach((h,idx)=>{const hClean=(h||'').trim();if(hClean)COL[hClean]=idx;});
+      const normH=headers.map(h=>norm(h||''));
+      normH.forEach((nh,idx)=>{if(nh)COL['__nrm__'+nh]=idx;});
+      normH.forEach((t,idx)=>{
+        if(/(sexo|genero|género|gender|user_gender)\b/.test(t))COL['_gender']=idx;
+        if(/\b(edad|age|user_age)\b/.test(t)&&!/(variedad|rango)/.test(t))COL['_age']=idx;
+      });
+      (QUESTIONS||[]).forEach(q=>{
+        const colId=q&&q.col?q.col:'';if(!colId)return;
+        if(COL[colId]!==undefined){_colMatchLog.push({colId,matched:true,type:'exact'});return;}
+        const nKey='__nrm__'+norm(colId);
+        if(COL[nKey]!==undefined){COL[colId]=COL[nKey];_colMatchLog.push({colId,matched:true,type:'normalized'});return;}
+        const qDef=QUESTIONS.find(qq=>qq&&qq.col===colId);
+        if(!qDef||!qDef.title){_colMatchLog.push({colId,matched:false,type:'none'});return;}
+        const kws=keywordsFrom(qDef.title);
+        if(kws.length===0){_colMatchLog.push({colId,matched:false,type:'none'});return;}
+        let bestScore=0,bestIdx=-1;
+        normH.forEach((nh,idx)=>{const score=kws.filter(kw=>nh.includes(kw)).length;const ratio=score/kws.length;if(ratio>=0.45&&score>bestScore){bestScore=score;bestIdx=idx;}});
+        if(bestIdx!==-1){COL[colId]=bestIdx;_colMatchLog.push({colId,matched:true,type:'fuzzy',score:bestScore});}
+        else{_colMatchLog.push({colId,matched:false,type:'none'});}
+      });
+    }
+    function getIdx(colId) {
+      if(COL[colId]!==undefined)return COL[colId];
+      const nk='__nrm__'+norm(colId);
+      if(COL[nk]!==undefined)return COL[nk];
+      return -1;
+    }
+
+    // ── CHART DEFAULTS (theme-aware factory) ──
+    function chartDefaults() {
+      const c = getChartColors();
+      return {
+        responsive:true, maintainAspectRatio:false,
+        plugins:{
+          legend:{display:false},
+          tooltip:{backgroundColor:c.tooltipBg,titleFont:{family:"'Poppins',sans-serif",weight:600,size:11},bodyFont:{family:"'Poppins',sans-serif",size:11},padding:10,cornerRadius:8,displayColors:false},
+          datalabels:{display:true,formatter:(v,ctx)=>{const data=(ctx&&ctx.dataset&&Array.isArray(ctx.dataset.data))?ctx.dataset.data:[];const total=data.reduce((a,b)=>a+(Number(b)||0),0);const vn=Number(v)||0;if(total<=0||vn<=0)return'';return`${pct(vn,total)}%`;},font:{family:"'Poppins',sans-serif",weight:600,size:10},color:c.dlColor,clip:false}
+        }
+      };
+    }
+
+    // ── CHART BUILDERS ──
+    function makeBar(id,labels,data,colors,horiz=false,showDL=true,hideY=false,hideX=false) {
+      destroyChart(id);
+      const canvas=document.getElementById(id); if(!canvas)return;
+      const total=data.reduce((a,b)=>a+b,0);
+      const isMob=window.innerWidth<=768; const fs=isMob?8:10;
+      const CD=chartDefaults(); const c=getChartColors();
+      charts[id]=new Chart(canvas.getContext('2d'),{
+        type:'bar',
+        data:{labels:labels.map(l=>Array.isArray(l)?l:wrapLabel(String(l),horiz?30:16)),datasets:[{data,backgroundColor:colors,borderRadius:5,borderSkipped:false}]},
+        options:{
+          ...CD,
+          indexAxis:horiz?'y':'x',
+          plugins:{...CD.plugins,datalabels:{display:true,anchor:horiz?'end':'end',align:horiz?'end':'top',formatter:(v)=>{const n=Number(v)||0;if(total<=0||n<=0)return'';return`${pct(n,total)}%`;},font:{family:"'Poppins',sans-serif",weight:600,size:fs},color:c.dlColor,clip:false}},
+          layout:{padding:{top:!horiz?18:0,right:horiz?52:0,left:horiz?2:0}},
+          scales:{
+            x:{display:!hideX,grid:{display:horiz&&!hideX,color:c.gridColor},ticks:{display:!hideX,font:{family:"'Poppins',sans-serif",size:fs},color:c.tickColor},grace:horiz?'12%':0},
+            y:{display:!hideY,grid:{color:c.gridColor,display:!horiz},ticks:{font:{family:"'Poppins',sans-serif",size:fs},color:c.tickColor},grace:!horiz?'14%':0}
+          }
+        },
+        plugins:[ChartDataLabels]
+      });
+    }
+
+    function makeLine(id,labels,data) {
+      destroyChart(id);
+      const canvas=document.getElementById(id); if(!canvas)return;
+      const total=data.reduce((a,b)=>a+b,0);
+      const isMob=window.innerWidth<=768; const fs=isMob?8:10;
+      const CD=chartDefaults(); const c=getChartColors();
+      charts[id]=new Chart(canvas.getContext('2d'),{
+        type:'line',
+        data:{labels:labels.map(l=>wrapLabel(String(l),isMob?10:14)),datasets:[{data,borderColor:'#C73346',backgroundColor:'rgba(199,51,70,.12)',borderWidth:2.5,fill:true,tension:.35,pointRadius:3,pointHoverRadius:4,pointBackgroundColor:'#C73346',pointBorderColor:'#C73346',pointBorderWidth:2}]},
+        options:{...CD,plugins:{...CD.plugins,datalabels:{display:true,anchor:'end',align:'top',formatter:(v)=>{const n=Number(v)||0;if(total<=0||n<=0)return'';return`${pct(n,total)}%`;},font:{family:"'Poppins',sans-serif",weight:600,size:fs},color:c.dlColor,clip:false}},layout:{padding:{top:20,right:8,left:8}},scales:{x:{display:true,grid:{display:false},ticks:{font:{family:"'Poppins',sans-serif",size:fs},color:c.tickColor}},y:{display:false,beginAtZero:true,grace:'18%',grid:{display:false}}}},
+        plugins:[ChartDataLabels]
+      });
+    }
+
+    function makeDoughnut(id,labels,data,colors) {
+      destroyChart(id);
+      const ctx=document.getElementById(id); if(!ctx)return;
+      const total=data.reduce((a,b)=>a+b,0);
+      const isMob=window.innerWidth<=768; const fs=isMob?9:10;
+      const CD=chartDefaults(); const c=getChartColors();
+      charts[id]=new Chart(ctx.getContext('2d'),{
+        type:'doughnut',
+        data:{labels:labels.map(l=>wrapLabel(String(l),22)),datasets:[{data,backgroundColor:colors,borderWidth:3,borderColor:c.borderColor,hoverBorderColor:c.borderColor}]},
+        options:{...CD,plugins:{...CD.plugins,legend:{display:true,position:'bottom',labels:{usePointStyle:true,pointStyle:'circle',font:{family:"'Poppins',sans-serif",size:fs},color:c.tickColor,padding:12}},datalabels:{display:true,formatter:(v,ctx)=>{const n=Number(v)||0;if(total<=0||n<=0)return'';return`${pct(n,total)}%`;},font:{family:"'Poppins',sans-serif",weight:700,size:fs},color:'#ffffff',clip:false}}},
+        plugins:[ChartDataLabels]
+      });
+    }
+
+    // ── ALLOCATE WAFFLE ──
+    function allocateWaffleCells(pcts,totalCells=100) {
+      const base=pcts.map(p=>Math.floor(p*totalCells/100));
+      let used=base.reduce((a,b)=>a+b,0); let remaining=Math.max(0,totalCells-used);
+      const rem=pcts.map((p,i)=>({i,r:(p*totalCells/100)-base[i]})).sort((a,b)=>b.r-a.r);
+      let k=0;
+      while(remaining>0&&rem.length>0){base[rem[k%rem.length].i]+=1;remaining-=1;k+=1;}
+      return base;
+    }
+
+    // ── SPECIAL RENDERERS ──
+    function renderWaffle(container,arr,q) {
+      const counts=countSingle(arr); const entries=sortedEntries(counts,8);
+      const total=arr.length;
+      if(!entries.length||total<=0){container.innerHTML='<div style="font-size:12px;color:var(--txt-3);padding:8px 0;">Sin datos disponibles</div>';return;}
+      const top=entries.slice(0,5); const restCount=entries.slice(5).reduce((a,e)=>a+(e[1]||0),0);
+      const final=restCount>0?[...top,['Otros',restCount]]:top;
+      const labels=final.map(e=>e[0]); const values=final.map(e=>e[1]);
+      const pcts=values.map(v=>pct(v,total)); const cellsPer=allocateWaffleCells(pcts,100);
+      const colorsBase=(q&&Array.isArray(q.colors)&&q.colors.length>=final.length)?q.colors:CONTRAST.slice(0,final.length);
+      const colors=colorsBase.map((c,i)=>(labels[i]==='Otros'?'#9ca3af':c));
+      const legendHTML=labels.map((lbl,i)=>`<div class="waffle-legend-item"><span class="waffle-legend-swatch" style="background:${colors[i]};"></span>${lbl} · <span style="color:var(--txt-1);font-weight:700;">${pcts[i]}%</span></div>`).join('');
+      let cellsHTML='';
+      final.forEach((_,i)=>{for(let c=0;c<(cellsPer[i]||0);c++)cellsHTML+=`<div class="waffle-cell" style="background:${colors[i]};"></div>`;});
+      const pad=Math.max(0,100-(cellsHTML.match(/waffle-cell/g)||[]).length);
+      for(let i=0;i<pad;i++)cellsHTML+=`<div class="waffle-cell"></div>`;
+      container.innerHTML=`<div class="waffle-wrap"><div class="waffle-legend">${legendHTML}</div><div class="waffle-grid">${cellsHTML}</div></div>`;
+    }
+
+    function renderSatisfactionBadges(container,arr) {
+      const groups={'No satisfechos':0,'Neutrales':0,'Satisfechos':0,'Muy satisfechos':0};
+      arr.forEach(v=>{const g=satisfactionGroup(v);if(g&&groups[g]!==undefined)groups[g]++;});
+      const total=Object.values(groups).reduce((a,b)=>a+b,0);
+      const config={'No satisfechos':{bg:'rgba(220,38,38,.12)',color:'#DC2626',icon:'😕'},'Neutrales':{bg:'rgba(217,119,6,.12)',color:'#D97706',icon:'😐'},'Satisfechos':{bg:'rgba(5,150,105,.12)',color:'#059669',icon:'😊'},'Muy satisfechos':{bg:'rgba(29,78,216,.12)',color:'#1D4ED8',icon:'🤩'}};
+      container.innerHTML=`<div class="sat-badge-panel">${Object.entries(groups).map(([label,count])=>{const c=config[label];const p=total>0?pct(count,total):0;return`<div class="sat-badge" style="background:${c.bg};"><div style="font-size:20px;line-height:1;">${c.icon}</div><div class="sat-pct" style="color:${c.color};margin-top:6px;">${p}%</div><div class="sat-label">${label}</div></div>`;}).join('')}</div>`;
+    }
+
+    function renderSatisfactionVBar(chartId,arr) {
+      const groups={'No satisfechos':0,'Neutrales':0,'Satisfechos':0,'Muy satisfechos':0};
+      arr.forEach(v=>{const g=satisfactionGroup(v);if(g&&groups[g]!==undefined)groups[g]++;});
+      const labels=Object.keys(groups); const data=Object.values(groups);
+      const colors=['#DC2626','#D97706','#059669','#1D4ED8'];
+      makeBar(chartId,labels,data,colors,false,true,true,false);
+      const ch=charts[chartId];
+      if(ch&&ch.options&&ch.options.plugins&&ch.options.plugins.datalabels){
+        ch.options.plugins.datalabels.color='#ffffff';
+        ch.options.plugins.datalabels.backgroundColor=(ctx)=>colors[ctx.dataIndex]||'#111827';
+        ch.options.plugins.datalabels.borderRadius=999;
+        ch.options.plugins.datalabels.padding={top:4,right:7,bottom:4,left:7};
+        ch.options.plugins.datalabels.font={family:"'Poppins',sans-serif",weight:700,size:10};
+        ch.update();
+      }
+    }
+
+    function renderScoreVBar(chartId,arr,q={}) {
+      const badgesEl=document.getElementById(chartId+'_badges');
+      const footerEl=document.getElementById(chartId+'_footer');
+      const total=arr.length;
+      if(total===0){if(badgesEl)badgesEl.innerHTML='<div style="font-size:12px;color:var(--txt-3);padding:8px 0;">Sin datos disponibles</div>';return;}
+      const scores={};
+      for(let i=1;i<=10;i++)scores[i]=0;
+      const numericVals=[];
+      arr.forEach(v=>{const n=parseFloat(v);if(!isNaN(n)&&n>=1&&n<=10){const rounded=Math.round(n);scores[rounded]=(scores[rounded]||0)+1;numericVals.push(n);}});
+      const validTotal=numericVals.length;
+      if(validTotal===0)return;
+      const avg=numericVals.reduce((a,b)=>a+b,0)/validTotal;
+      const insat=[1,2,3,4].reduce((a,k)=>a+scores[k],0);
+      const neut=[5,6].reduce((a,k)=>a+scores[k],0);
+      const sat=[7,8].reduce((a,k)=>a+scores[k],0);
+      const muySat=[9,10].reduce((a,k)=>a+scores[k],0);
+      const badge=(bg,color,label,val)=>`<div style="flex:1;min-width:72px;background:${bg};border-radius:10px;padding:10px 12px;border:1px solid var(--border);"><div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--txt-3);margin-bottom:4px;">${label}</div><div style="font-size:clamp(14px,2vw,20px);font-weight:800;color:${color};">${val}</div></div>`;
+      if(badgesEl){
+        badgesEl.innerHTML=`<div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px;">${badge('var(--red-bg)','var(--red)','Insatisfechos',pct(insat,validTotal)+'%')}${badge('var(--bg-input)','var(--txt-2)','Neutral 5-6',pct(neut,validTotal)+'%')}${badge('rgba(59,130,246,.12)','#3b82f6','Satisfechos',pct(sat,validTotal)+'%')}${badge('rgba(29,78,216,.15)','#1d4ed8','Muy Satis.',pct(muySat,validTotal)+'%')}${badge('var(--amber-bg)','var(--amber)','Media',avg.toFixed(1))}</div>`;
+      }
+      const labels=[],data=[],colors=[];
+      for(let i=1;i<=10;i++){labels.push(String(i));data.push(scores[i]);if(i<=4)colors.push('#fca5a5');else if(i<=6)colors.push('#d1d5db');else if(i===7)colors.push('#93c5fd');else if(i===8)colors.push('#60a5fa');else if(i===9)colors.push('#3b82f6');else colors.push('#1d4ed8');}
+      makeBar(chartId,labels,data,colors,false,true,true,false);
+      if(footerEl&&!q.hideFooter)footerEl.textContent=`n=${validTotal.toLocaleString('es-ES')} · Media: ${avg.toFixed(1)}/10`;
+      else if(footerEl)footerEl.textContent='';
+    }
+
+    function renderLeaderboard(container,arr,topN=null,title='',maxEntries=20,showPercentages=false) {
+      const counts=countSingle(arr); const entries=sortedEntries(counts,maxEntries);
+      const total=arr.length;
+      if(entries.length===0){container.innerHTML='<div style="font-size:12px;color:var(--txt-3);padding:12px 0;">Sin datos disponibles</div>';return;}
+      const medals=['🥇','🥈','🥉'];
+      const top3=entries.slice(0,3); const rest=entries.slice(3);
+      const buildItem=(e,i,usemedal=false)=>{
+        const p=pct(e[1],total);
+        const barColor=usemedal?MEDAL_COLORS[i]:(i%2===0?AZURE[0]:AZURE[1]);
+        return`<div class="lb-item">${usemedal?`<div class="lb-medal">${medals[i]}</div>`:`<div class="lb-rank-num">${i+4}</div>`}<div class="lb-body"><div class="lb-label-wrap">${e[0]}</div><div class="lb-bar-track"><div class="lb-bar-fill" style="width:${p}%;background:${barColor};"></div></div></div><div class="lb-pct" style="color:${barColor};">${showPercentages?`${p}%`:''}</div></div>`;
+      };
+      let html='';
+      if(title)html+=`<div class="lb-top3-header">${title}</div>`;
+      html+=`<div class="leaderboard">${top3.map((e,i)=>buildItem(e,i,true)).join('')}</div>`;
+      if(rest.length>0&&!topN)html+=`<div class="lb-rest-header">Otras respuestas</div><div class="leaderboard">${rest.map((e,i)=>buildItem(e,i,false)).join('')}</div>`;
+      container.innerHTML=html;
+    }
+
+    function renderNPS(container,arr,q) {
+      const groups={'Promotor':0,'Pasivo':0,'Detractor':0};
+      arr.forEach(v=>{const g=npsGroup(v);if(g)groups[g]++;});
+      const total=Object.values(groups).reduce((a,b)=>a+b,0);
+      if(total===0){container.innerHTML='<div style="font-size:12px;color:var(--txt-3);">Sin datos</div>';return;}
+      const pPro=pct(groups['Promotor'],total),pPas=pct(groups['Pasivo'],total),pDet=pct(groups['Detractor'],total);
+      const nps=pPro-pDet;
+      const productName=(q&&q.npsLabel)?q.npsLabel:'NPS';
+      container.innerHTML=`<div class="nps-wrap"><div class="nps-top-row"><div class="nps-score-card"><div class="nps-score-card-label">${productName}</div><div class="nps-score-big">${nps>0?'+':''}${nps}</div><div class="nps-score-label">Promotores − Detractores</div></div><div class="nps-minicards"><div class="nps-minicard"><div class="nps-minicard-label">Promotores</div><div class="nps-minicard-val" style="color:#1d4ed8;">${pPro}%</div><div class="nps-minicard-sub">${groups['Promotor']} resp. · 9-10</div></div><div class="nps-minicard"><div class="nps-minicard-label">Pasivos</div><div class="nps-minicard-val" style="color:var(--txt-3);">${pPas}%</div><div class="nps-minicard-sub">${groups['Pasivo']} resp. · 7-8</div></div><div class="nps-minicard"><div class="nps-minicard-label">Detractores</div><div class="nps-minicard-val" style="color:#991b1b;">${pDet}%</div><div class="nps-minicard-sub">${groups['Detractor']} resp. · 0-6</div></div></div></div><div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><div style="font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--txt-3);">Distribución NPS</div><div style="font-size:9px;color:var(--txt-3);">0-6 detractores · 7-8 pasivos · 9-10 promotores</div></div><div class="nps-bar-track"><div class="nps-bar-seg" style="width:${pDet}%;background:#991b1b;"></div><div class="nps-bar-seg" style="width:${pPas}%;background:#9ca3af;"></div><div class="nps-bar-seg" style="width:${pPro}%;background:#1d4ed8;"></div></div><div class="nps-bar-labels"><div class="nps-bar-lbl"><span class="nps-bar-lbl-pct">${pDet}%</span>Detractores</div><div class="nps-bar-lbl" style="text-align:center;"><span class="nps-bar-lbl-pct">${pPas}%</span>Pasivos</div><div class="nps-bar-lbl" style="text-align:right;"><span class="nps-bar-lbl-pct">${pPro}%</span>Promotores</div></div></div></div>`;
+    }
+
+    function renderMinicard(container,arr,q) {
+      const total=arr.length; const count=arr.filter(v=>q.matchFn(v)).length;
+      const displayVal=total>0?pct(count,total)+'%':'—';
+      container.innerHTML=`<div class="minicard-inline"><div class="minicard-inline-accent" style="background:linear-gradient(90deg,${q.color},${q.color}88);"></div><div class="minicard-inline-val" style="color:${q.color};">${displayVal}</div><div class="minicard-inline-info"><div class="minicard-inline-label">${q.label}</div><div class="minicard-inline-sub">${q.sub}</div></div></div>`;
+    }
+
+    // ── BUILD DYNAMIC CHART SCAFFOLDING ──
+    function buildDynamicCharts() {
+      const container=document.getElementById('dynamicCharts');
+      container.innerHTML='';
+      const rendered=new Set();
+      const RECONSUME_COL='keryqoXmMXm4XHayCgKy';
+      const NEXT_PURCHASE_COL='0Re995B111cT5NvhnSmH';
+      const PRICE270_COL='qF7O5bPtF8SBQw2F9LWv';
+      const LEFT_COL='1tLDRYqw3SY7M1OXXngO';
+      const RIGHT_COL='Uk096EVv5StDMpbcyHba';
+      const FREQ_COL='nF2O0f0EQs9sMfk9VaHr';
+      const PROB_COL='18N5CGMfcrZ6Q4dxLtbY';
+      const NO_COMPRA_COL='Fnv0PsCyT4MkVu7HPORm';
+      const MEJORA_COL='IcCNJOGGDpz0XZEfFw0c';
+
+      const buildWrapper=(q,i)=>{
+        const chartId='dynChart_'+i;
+        const wrapper=document.createElement('div');
+        wrapper.id='dynWrap_'+i;
+        const top2boxPlaceholder=q.top2box?`<div id="${chartId}_top2box" style="flex-shrink:0;"></div>`:'';
+        const headerHTML=`<div class="card-header" style="${q.top2box?'display:flex;align-items:flex-start;justify-content:space-between;gap:12px;':''}"><div><div class="card-label">Pregunta</div><h3 class="card-question" style="flex:1;">${q.title||''}</h3></div>${top2boxPlaceholder}</div>`;
+
+        if(q.type==='minicard'||q.type==='minicard_sum'){
+          wrapper.innerHTML=`<div class="card"><div class="card-inner">${headerHTML}<div id="${chartId}"></div></div></div>`;
+        }else if(q.type==='waffle'){
+          wrapper.innerHTML=`<div class="card"><div class="card-inner">${headerHTML}<div id="${chartId}"></div></div></div>`;
+        }else if(q.type==='satisfaction_badges'){
+          wrapper.innerHTML=`<div class="card"><div class="card-inner">${headerHTML}<div id="${chartId}"></div></div></div>`;
+        }else if(q.type==='score_vbar'){
+          wrapper.innerHTML=`<div class="card"><div class="card-inner">${headerHTML}<div id="${chartId}_badges"></div><div class="chart-wrap h220"><canvas id="${chartId}"></canvas></div><div id="${chartId}_footer" style="text-align:center;font-size:11px;color:var(--txt-3);margin-top:8px;"></div></div></div>`;
+        }else if(q.type==='satisfaction_vbar'){
+          wrapper.innerHTML=`<div class="card"><div class="card-inner">${headerHTML}<div class="chart-wrap h220"><canvas id="${chartId}"></canvas></div></div></div>`;
+        }else if(q.type==='leaderboard'||q.type==='leaderboard_top3'){
+          wrapper.innerHTML=`<div class="card"><div class="card-inner">${headerHTML}<div id="${chartId}"></div></div></div>`;
+        }else if(q.type==='nps'){
+          wrapper.innerHTML=`<div class="card"><div class="card-inner">${headerHTML}<div id="${chartId}"></div></div></div>`;
+        }else if(q.type==='colored_bars'){
+          wrapper.innerHTML=`<div class="card"><div class="card-inner">${headerHTML}<div class="colored-legend" id="${chartId}_legend"></div><div class="chart-wrap h220"><canvas id="${chartId}"></canvas></div></div></div>`;
+        }else{
+          const hClass=(q.type==='hbar'||q.type==='hbar_ordered'||q.type==='price_chart')?(q.dynamicHeight?'':'h260'):'h220';
+          const priceBadgeHTML=q.type==='price_chart'?`<div id="${chartId}_mode"></div>`:'';
+          wrapper.innerHTML=`<div class="card"><div class="card-inner">${headerHTML}${priceBadgeHTML}<div class="chart-wrap ${hClass}"><canvas id="${chartId}"></canvas></div></div></div>`;
+        }
+        return wrapper;
+      };
+
+      for(let i=0;i<QUESTIONS.length;i++){
+        if(rendered.has(i))continue;
+        const q=QUESTIONS[i];
+        if(!q||q.hidden)continue;
+
+        // Pair: freq + prob
+        if(q.col===FREQ_COL){
+          const j=QUESTIONS.findIndex((qq,idx)=>idx!==i&&qq&&!qq.hidden&&qq.col===PROB_COL);
+          if(j!==-1){const row=document.createElement('div');row.className='g2 row-gap';row.appendChild(buildWrapper(q,i));row.appendChild(buildWrapper(QUESTIONS[j],j));container.appendChild(row);rendered.add(i);rendered.add(j);continue;}
+        }
+        // Pair: consumo + momento
+        if(q.col===LEFT_COL){
+          const j=QUESTIONS.findIndex((qq,idx)=>idx!==i&&qq&&!qq.hidden&&qq.col===RIGHT_COL);
+          if(j!==-1){const row=document.createElement('div');row.className='g2 row-gap';row.appendChild(buildWrapper(q,i));row.appendChild(buildWrapper(QUESTIONS[j],j));container.appendChild(row);rendered.add(i);rendered.add(j);continue;}
+        }
+        // Pair: no compra + mejora
+        if(q.col===NO_COMPRA_COL){
+          const j=QUESTIONS.findIndex((qq,idx)=>idx!==i&&qq&&!qq.hidden&&qq.col===MEJORA_COL);
+          if(j!==-1){const row=document.createElement('div');row.className='g2 row-gap';row.appendChild(buildWrapper(q,i));row.appendChild(buildWrapper(QUESTIONS[j],j));container.appendChild(row);rendered.add(i);rendered.add(j);continue;}
+        }
+        // Trio: reconsume + next purchase + price270
+        if(q.col===RECONSUME_COL){
+          const j=QUESTIONS.findIndex((qq,idx)=>idx!==i&&qq&&!qq.hidden&&qq.col===NEXT_PURCHASE_COL);
+          const k=QUESTIONS.findIndex((qq,idx)=>idx!==i&&qq&&!qq.hidden&&qq.col===PRICE270_COL);
+          if(j!==-1&&k!==-1){const row=document.createElement('div');row.className='g3 row-gap';row.appendChild(buildWrapper(q,i));row.appendChild(buildWrapper(QUESTIONS[j],j));row.appendChild(buildWrapper(QUESTIONS[k],k));container.appendChild(row);rendered.add(i);rendered.add(j);rendered.add(k);continue;}
+        }
+
+        const singleWrap=buildWrapper(q,i);
+        singleWrap.classList.add('row-gap');
+        container.appendChild(singleWrap);
+        rendered.add(i);
+      }
+    }
+
+    // ── MAIN RENDER ──
+    function render(rows) {
+      const total=rows.length;
+
+      // Update sidebar filter count
+      const fcEl=document.getElementById('sidebarFilterCount');
+      if(fcEl){
+        if(total<allRows.length)fcEl.textContent=`${total} de ${allRows.length} encuestados`;
+        else fcEl.textContent=`${total} encuestados`;
+      }
+
+      // KPIs
+      document.getElementById('kpiTotal').textContent=total.toLocaleString('es-ES');
+      document.getElementById('kpiTotalSub').textContent=total+' Usuarios respondieron la encuesta';
+
+      const idxConoc=getIdx('iTp7qeLMZ5rmrWXjAQnK');
+      const conocArr=getColData(rows,idxConoc);
+      const noConocia=conocArr.filter(v=>norm(v).includes('no los conocia')||norm(v).includes('no los conocía')||norm(v)==='no').length;
+      document.getElementById('kpiKnew').textContent=conocArr.length>0?pct(noConocia,conocArr.length)+'%':'—';
+
+      const idxCompra=getIdx('0Re995B111cT5NvhnSmH');
+      const compraArr=getColData(rows,idxCompra);
+      const siCompra=compraArr.filter(v=>{const l=norm(v);return l.includes('seguro que si')||l.includes('seguro que sí')||l.includes('si, lo comprare')||l.includes('si lo comprare');}).length;
+      document.getElementById('kpiCompra').textContent=compraArr.length>0?pct(siCompra,compraArr.length)+'%':'—';
+
+      const idxScore=getIdx('UhnpxMkuZfVv8kHzb1td');
+      const scoreArr=getColData(rows,idxScore).map(v=>parseFloat(v)).filter(v=>!isNaN(v));
+      const avgScore=scoreArr.length>0?(scoreArr.reduce((a,b)=>a+b,0)/scoreArr.length):0;
+      document.getElementById('kpiScore').textContent=scoreArr.length>0?avgScore.toFixed(1):'—';
+      const benchEl=document.getElementById('kpiBenchScore');
+      if(scoreArr.length>0){const diff=avgScore-BENCH_SCORE;const cls=diff>0?'up':diff<0?'down':'neutral';const arrow=diff>0?'▲':diff<0?'▼':'—';benchEl.innerHTML=`<div class="bench-tag ${cls}">${arrow} ${Math.abs(diff).toFixed(1)} vs bench</div>`;}
+      else benchEl.innerHTML='';
+
+      const idxNPS=getIdx('knQhoUx1tLae14z5rny7');
+      const npsArr=getColData(rows,idxNPS);
+      const npsGroups={'Promotor':0,'Pasivo':0,'Detractor':0};
+      npsArr.forEach(v=>{const g=npsGroup(v);if(g)npsGroups[g]++;});
+      const npsTotal=Object.values(npsGroups).reduce((a,b)=>a+b,0);
+      if(npsTotal>0){
+        const npsVal=pct(npsGroups['Promotor'],npsTotal)-pct(npsGroups['Detractor'],npsTotal);
+        document.getElementById('kpiNPS').textContent=(npsVal>0?'+':'')+npsVal;
+        const npsNumArr=npsArr.map(v=>parseFloat(v)).filter(v=>!isNaN(v));
+        const npsAvg=npsNumArr.length>0?(npsNumArr.reduce((a,b)=>a+b,0)/npsNumArr.length).toFixed(1):'—';
+        document.getElementById('kpiNPSAvg').innerHTML=`<div class="bench-tag neutral">Media: ${npsAvg}/10</div>`;
+      }
+
+      // Gender chart
+      const gIdx=COL['_gender']!==undefined?COL['_gender']:-1;
+      const gArr=getColData(rows,gIdx);
+      const gMap={};
+      gArr.forEach(v=>{const l=norm(v);let label=l.startsWith('f')||l==='mujer'||l==='femenino'?'Femenino':l.startsWith('m')||l==='hombre'||l==='masculino'?'Masculino':null;if(label)gMap[label]=(gMap[label]||0)+1;});
+      const gEntries=sortedEntries(gMap);
+      if(gEntries.length>0)makeDoughnut('chartGenero',gEntries.map(e=>e[0]),gEntries.map(e=>e[1]),['#C73346','#60a5fa','#d1d5db']);
+
+      // Age chart
+      const aIdx=COL['_age']!==undefined?COL['_age']:-1;
+      const aRaw=getColData(rows,aIdx);
+      const ageGroups={'18-24':0,'25-34':0,'35-44':0,'45-54':0,'55-64':0,'65+':0};
+      const ageNums=[];
+      aRaw.forEach(v=>{const g=ageGroup(v);if(g)ageGroups[g]++;const n=parseFloat(v);if(!isNaN(n))ageNums.push(n);});
+      makeBar('chartEdad',Object.keys(ageGroups),Object.values(ageGroups),AZURE.slice(0,6),false,true,true);
+      if(ageNums.length>0){
+        document.getElementById('edadMediaValue').textContent=Math.round(ageNums.reduce((a,b)=>a+b,0)/ageNums.length);
+        const ageCount={};ageNums.forEach(a=>{const r=Math.round(a);ageCount[r]=(ageCount[r]||0)+1;});
+        const modeAge=Object.entries(ageCount).sort((a,b)=>b[1]-a[1])[0];
+        document.getElementById('edadModaValue').textContent=modeAge?modeAge[0]:'—';
+      }
+
+      // Dynamic questions
+      QUESTIONS.forEach((q,i)=>{
+        if(q.hidden)return;
+        const chartId='dynChart_'+i;
+        const idx=getIdx(q.col);
+        const arr=getColData(rows,idx);
+        const el=document.getElementById(chartId);
+        if(!el)return;
+        if(q.type==='minicard'||q.type==='minicard_sum'){renderMinicard(el,arr,q);return;}
+        if(q.type==='waffle'){renderWaffle(el,arr,q);return;}
+        if(q.type==='score_vbar'){renderScoreVBar(chartId,arr,q);return;}
+        if(q.type==='satisfaction_badges'){renderSatisfactionBadges(el,arr);return;}
+        if(q.type==='satisfaction_vbar'){renderSatisfactionVBar(chartId,arr);return;}
+        if(q.type==='nps'){renderNPS(el,arr,q);return;}
+        if(q.type==='leaderboard'||q.type==='leaderboard_top3'){
+          const topN=q.type==='leaderboard_top3'&&!q.showAllResponses?3:null;
+          renderLeaderboard(el,arr,topN,q.type==='leaderboard_top3'?'Top 3 respuestas':'Ranking de respuestas',q.showAllResponses?arr.length:20,!!q.showPercentages);
+          return;
+        }
+        const counts=countSingle(arr);
+        if(q.type==='hbar'){
+          const entries=sortedEntries(counts);if(entries.length===0)return;
+          if(q.dynamicHeight){const wrap=el.closest('.chart-wrap');if(wrap)wrap.style.height=Math.max(180,entries.length*48)+'px';}
+          makeBar(chartId,entries.map(e=>e[0]),entries.map(e=>e[1]),AZURE.slice(0,entries.length),true,true,false,true);
+        }else if(q.type==='hbar_ordered'){
+          const order=q.order||[];
+          const defined=order.map(label=>{const found=Object.entries(counts).find(([k])=>norm(k)===norm(label)||norm(k).includes(norm(label).slice(0,15)));return[label,found?found[1]:0];});
+          const definedNorms=order.map(o=>norm(o).slice(0,15));
+          const extra=Object.entries(counts).filter(([k])=>!definedNorms.some(dn=>norm(k).includes(dn))).sort((a,b)=>b[1]-a[1]);
+          const allEntries=[...defined,...extra].filter(e=>e[1]>0);
+          if(allEntries.filter(e=>e[1]>0).length===0)return;
+          if(q.dynamicHeight){const wrap=el.closest('.chart-wrap');if(wrap)wrap.style.height=(Math.max(180,allEntries.length*48)+(q.heightOffset||0))+'px';}
+          const colors=allEntries.map((_,idx)=>(q.colors&&q.colors[idx])||AZURE[idx%AZURE.length]);
+          const hbarLabels=q.labelWrap?allEntries.map(e=>wrapLabel(String(e[0]),q.labelWrap)):allEntries.map(e=>e[0]);
+          makeBar(chartId,hbarLabels,allEntries.map(e=>e[1]),colors,true,true,false,true);
+          if(q.top2box){
+            const t2bEl=document.getElementById(chartId+'_top2box');
+            if(t2bEl){
+              const t2bNorms=q.top2box.map(l=>norm(l).slice(0,15));
+              const t2bCount=defined.filter(([label])=>t2bNorms.some(dn=>norm(label).includes(dn))).reduce((s,[,v])=>s+v,0);
+              const t2bPct=arr.length>0?Math.round(t2bCount/arr.length*100):0;
+              t2bEl.innerHTML=`<div style="border:2px solid #1e3a8a;background:rgba(29,78,216,.10);border-radius:10px;padding:6px 10px;text-align:center;min-width:60px;"><div style="font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#1e3a8a;margin-bottom:2px;">Top 2 box</div><div style="font-size:20px;font-weight:800;color:#1e3a8a;line-height:1;">${t2bPct}%</div></div>`;
+            }
+          }
+        }else if(q.type==='price_chart'){
+          const entries=Object.entries(counts).sort((a,b)=>priceOrder(a[0])-priceOrder(b[0]));
+          if(entries.length===0)return;
+          // Badge: most repeated original value
+          const mode=entries.reduce((best,cur)=>cur[1]>best[1]?cur:best,entries[0]);
+          const modeEl=document.getElementById(chartId+'_mode');
+          if(modeEl)modeEl.innerHTML=`<div class="price-mode-badge"><span class="price-mode-label">Valor percibido:</span><span class="price-mode-value">${mode[0]}</span><span class="price-mode-share">${pct(mode[1],arr.length)}%</span></div>`;
+          // Group into 5 continuous equal-width buckets based on numeric price range
+          const N=5;
+          const nums=entries.map(e=>priceOrder(e[0])).filter(v=>v<90);
+          const minP=Math.min(...nums); const maxP=Math.max(...nums);
+          const step=(maxP-minP)/N;
+          const bucketLabels=Array.from({length:N},(_,i)=>{
+            const lo=(minP+i*step).toFixed(2).replace('.',',');
+            const hi=(minP+(i+1)*step).toFixed(2).replace('.',',');
+            return `${lo}€ – ${hi}€`;
+          });
+          const bucketTotals=Array(N).fill(0);
+          entries.forEach(([lbl,cnt])=>{
+            const v=priceOrder(lbl);
+            if(v>=90){bucketTotals[N-1]+=cnt;return;}
+            let idx=Math.floor((v-minP)/step);
+            if(idx>=N)idx=N-1;
+            bucketTotals[idx]+=cnt;
+          });
+          makeLine(chartId,bucketLabels,bucketTotals);
+        }else if(q.type==='colored_bars'){
+          const entries=sortedEntries(counts);if(entries.length===0)return;
+          const legendEl=document.getElementById(chartId+'_legend');
+          if(legendEl)legendEl.innerHTML=entries.map(e=>`<div class="colored-legend-item"><div class="colored-legend-dot" style="background:${getCompraColor(e[0])};"></div>${e[0]}</div>`).join('');
+          const colors=entries.map(e=>getCompraColor(e[0]));
+          makeBar(chartId,entries.map(e=>e[0]),entries.map(e=>e[1]),colors,false,true,true);
+        }
+      });
+
+      // Sync heights within g2/g3 rows
+      requestAnimationFrame(()=>{
+        document.querySelectorAll('#dynamicCharts .g2, #dynamicCharts .g3').forEach(row=>{
+          // Make all direct children (wrapper divs) equal height
+          const children=Array.from(row.children);
+          children.forEach(c=>c.style.height='');
+          const maxH=Math.max(...children.map(c=>c.offsetHeight));
+          if(maxH>0)children.forEach(c=>{c.style.height=maxH+'px';});
+          // Sync chart-wrap heights
+          const wraps=Array.from(row.querySelectorAll('.chart-wrap'));
+          if(wraps.length<2)return;
+          const maxW=Math.max(...wraps.map(w=>w.offsetHeight));
+          if(maxW<=0)return;
+          wraps.forEach(w=>{w.style.height=maxW+'px';});
+          wraps.forEach(w=>{const canvas=w.querySelector('canvas');if(canvas&&charts[canvas.id])charts[canvas.id].resize();});
+        });
+      });
+
+      renderInsights(rows);
+      document.getElementById('footerInfo').textContent=`Total encuestados: ${total.toLocaleString('es-ES')} · Campaña 20/04/2026 – 05/05/2026`;
+    }
+
+    // ── INSIGHTS ──
+    function renderInsights(rows) {
+      const container=document.getElementById('insightsContainer');
+      const total=rows.length;
+      if(total===0)return;
+      const insights=[];
+      const idxCompra=getIdx('0Re995B111cT5NvhnSmH');
+      const compraArr=getColData(rows,idxCompra);
+      const siPos=compraArr.filter(v=>{const l=norm(v);return l.includes('si lo comprare')||l.includes('si, lo comprare');}).length;
+      const pPos=compraArr.length>0?pct(siPos,compraArr.length):0;
+      insights.push({icon:'<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',title:'Sólida intención de recompra',body:`<strong>${pPos}%</strong> de los participantes indica que incluirá el producto en su próxima compra, demostrando un potente efecto de conversión del sampling a venta real.`});
+      const idxScore=getIdx('UhnpxMkuZfVv8kHzb1td');
+      const scoreArr=getColData(rows,idxScore).map(v=>parseFloat(v)).filter(v=>!isNaN(v));
+      const avgScore=scoreArr.length>0?(scoreArr.reduce((a,b)=>a+b,0)/scoreArr.length).toFixed(1):'—';
+      const vsB=parseFloat(avgScore)>=BENCH_SCORE?'por encima':'por debajo';
+      insights.push({icon:'<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',title:'Excelente valoración de producto',body:`La impresión general media es de <strong>${avgScore}</strong>, situándose ${vsB} del benchmark de categoría (${BENCH_SCORE}). Esto valida la propuesta de valor en activaciones de sampling.`});
+      const idxConoc=getIdx('iTp7qeLMZ5rmrWXjAQnK');
+      const conocArr=getColData(rows,idxConoc);
+      const noConocia=conocArr.filter(v=>norm(v).includes('no los conocia')||norm(v).includes('no los conocía')||norm(v)==='no').length;
+      const pNoCon=conocArr.length>0?pct(noConocia,conocArr.length):0;
+      insights.push({icon:'<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',title:'Alta captación de nuevos consumidores',body:`<strong>${pNoCon}%</strong> de los participantes no conocía el producto antes de la activación. La acción en Eroski Artea ha servido como puerta de entrada eficaz a nuevos segmentos.`});
+      const idxTop=getIdx('Ip6bjRkZzC3bfQZPYUA7');
+      const topArr=getColData(rows,idxTop);
+      const topCounts=sortedEntries(countSingle(topArr),3);
+      const topAttr=topCounts.length>0?topCounts[0][0]:'—';
+      const topAttrPct=topCounts.length>0?pct(topCounts[0][1],topArr.length):0;
+      insights.push({icon:'<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>',title:'El sabor, principal driver de satisfacción',body:`El atributo más valorado ha sido <strong>"${topAttr}"</strong> (${topAttrPct}% de las menciones), siendo el principal driver de la intención de recompra y argumento clave en comunicación.`});
+      container.innerHTML='';
+      insights.forEach(ins=>{const card=document.createElement('div');card.className='insight-card';card.innerHTML=`<div class="insight-icon">${ins.icon}</div><div class="insight-title">${ins.title}</div><div class="insight-body">${ins.body}</div>`;container.appendChild(card);});
+    }
+
+    // ── FILTER ──
+    function getFiltered() {
+      const g=document.getElementById('fGender').value;
+      const a=document.getElementById('fAge').value;
+      const gIdx=COL['_gender']!==undefined?COL['_gender']:-1;
+      const aIdx=COL['_age']!==undefined?COL['_age']:-1;
+      return allRows.filter(r=>{
+        if(g&&gIdx>=0){const v=norm((r[gIdx]||'').toString());const isF=v.startsWith('f')||v==='mujer'||v==='femenino';const isM=v.startsWith('m')||v==='hombre'||v==='masculino';if(g==='F'&&!isF)return false;if(g==='M'&&!isM)return false;}
+        if(a&&aIdx>=0){const ag=ageGroup((r[aIdx]||'').toString());if(!ag||ag!==a)return false;}
+        return true;
+      });
+    }
+
+    // ── DATA LOADING (4-strategy) ──
+    function parseCSVLine(line){const result=[];let cell='';let inQuote=false;for(let i=0;i<line.length;i++){const c=line[i];if(inQuote){if(c==='"'&&line[i+1]==='"'){cell+='"';i++;}else if(c==='"')inQuote=false;else cell+=c;}else{if(c==='"')inQuote=true;else if(c===','){result.push(cell);cell='';}else cell+=c;}}result.push(cell);return result;}
+    function parseCSVText(text){const lines=text.split(/\r?\n/).filter(l=>l.trim()!=='');if(lines.length<2)throw new Error('No data');return{headers:parseCSVLine(lines[0]),rows:lines.slice(1).map(l=>parseCSVLine(l))};}
+    async function loadCSV(url){const res=await fetch(url,{cache:'no-cache',credentials:'omit',redirect:'follow'});if(!res.ok)throw new Error('HTTP '+res.status);const text=await res.text();if(text.trim().startsWith('<!')||text.includes('<!DOCTYPE'))throw new Error('HTML_RESPONSE');if(text.trim().length<10)throw new Error('Empty');return parseCSVText(text);}
+    function stripGviz(raw){const t=raw.trim();const m=t.match(/^[^(]*\((.*)\);?$/s);return m?m[1]:t;}
+    function parseGviz(raw){const j=JSON.parse(stripGviz(raw));return{headers:j.table.cols.map(c=>c.label||c.id||''),rows:j.table.rows.map(r=>r.c.map(c=>c?(c.v??c.f??''):''))};}
+    async function loadGviz(url){const u=url+(url.includes('?')?'&':'?')+'tqx=out:json';const res=await fetch(u,{cache:'no-cache',credentials:'omit',redirect:'follow'});if(!res.ok)throw new Error('HTTP '+res.status);const text=await res.text();if(text.trim().startsWith('<!')||text.includes('<!DOCTYPE'))throw new Error('HTML_RESPONSE');return parseGviz(text);}
+    function loadJsonp(url){return new Promise((resolve,reject)=>{const cb='__gsh_'+Date.now()+'_'+Math.random().toString(36).slice(2);let timeout;window[cb]=data=>{cleanup();if(!data)reject(new Error('Empty'));else{try{resolve(parseGviz(JSON.stringify(data)));}catch(e){reject(e);}}};const u=url+(url.includes('?')?'&':'?')+'tqx=responseHandler:'+cb;const s=document.createElement('script');s.src=u;s.async=true;s.onerror=()=>{cleanup();reject(new Error('JSONP_ERROR'));};timeout=setTimeout(()=>{cleanup();reject(new Error('JSONP_TIMEOUT'));},15000);function cleanup(){clearTimeout(timeout);delete window[cb];if(s.parentNode)s.parentNode.removeChild(s);}document.head.appendChild(s);});}
+    async function loadPubHTML(url){const res=await fetch(url,{cache:'no-cache',credentials:'omit',redirect:'follow'});if(!res.ok)throw new Error('HTTP '+res.status);const html=await res.text();const doc=new DOMParser().parseFromString(html,'text/html');const table=doc.querySelector('table');if(!table)throw new Error('No table');const trs=table.querySelectorAll('tr');if(trs.length<2)throw new Error('No rows');let hIdx=0;for(let i=0;i<trs.length;i++){const cells=trs[i].querySelectorAll('td,th');if(Array.from(cells).some(c=>c.textContent.trim().length>0)){hIdx=i;break;}}const headers=Array.from(trs[hIdx].querySelectorAll('td,th')).map(c=>c.textContent.trim());const rows=[];for(let i=hIdx+1;i<trs.length;i++){const row=Array.from(trs[i].querySelectorAll('td,th')).map(c=>c.textContent.trim());if(row.some(v=>v!==''))rows.push(row);}if(rows.length===0)throw new Error('No data rows');return{headers,rows};}
+
+    function showErrorBanner(msg,detail='') {
+      let banner=document.getElementById('dataBanner');
+      if(!banner){banner=document.createElement('div');banner.id='dataBanner';document.body.appendChild(banner);}
+      banner.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><div><div style="color:#fff">${msg}</div>${detail?`<div style="color:#94a3b8;font-size:11px;margin-top:2px">${detail}</div>`:''}</div><button onclick="this.parentElement.remove()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:16px;line-height:1;padding:0 0 0 8px">✕</button>`;
+    }
+
+    async function fetchData() {
+      const errors=[];
+      try{
+        let result; let usedStrategy='';
+        const strategies=[
+          {name:'CSV',fn:()=>loadCSV(CSV_URL)},
+          {name:'gviz',fn:()=>loadGviz(GVIZ_URL)},
+          {name:'JSONP',fn:()=>loadJsonp(GVIZ_URL)},
+          {name:'pubhtml',fn:()=>loadPubHTML(PUBHTML_URL)},
+        ];
+        for(const s of strategies){
+          try{result=await s.fn();usedStrategy=s.name;break;}
+          catch(err){errors.push(s.name+': '+err.message);}
+        }
+        if(!result||!result.rows||result.rows.length===0)throw new Error('ALL_FAILED');
+        _connStatus={ok:true,strategy:usedStrategy,rows:result.rows.length,errors};
+        allHeaders=result.headers;
+        detectColumns(allHeaders);
+        allRows=result.rows;
+        buildDynamicCharts();
+        render(getFiltered());
+        const b=document.getElementById('dataBanner');if(b)b.remove();
+        const now=new Date();
+        document.getElementById('lastUpdate').textContent=`Actualizado ${now.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})}`;
+      }catch(e){
+        _connStatus={ok:false,strategy:'',rows:0,errors};
+        const isFile=location.protocol==='file:';
+        let friendlyDetail=isFile?'file:// bloquea peticiones externas. Usa «npx serve» o sube el archivo a un servidor.':errors.join(' · ');
+        if(!isFile&&errors.some(er=>String(er).includes('HTML_RESPONSE')))friendlyDetail='El Google Sheet no está publicado. Ve a Archivo → Compartir → Publicar en la web → publicar como CSV.';
+        showErrorBanner(isFile?'Abre el dashboard desde un servidor web':'Error cargando datos de Google Sheets',friendlyDetail);
+        document.getElementById('lastUpdate').textContent='Error — haz clic para reintentar';
+      }
+    }
+
+    // ── EVENTS ──
+    ['fGender','fAge'].forEach(id=>{
+      document.getElementById(id).addEventListener('change',()=>render(getFiltered()));
+    });
+    document.getElementById('lastUpdate').addEventListener('click',fetchData);
+
+    // PDF
+    document.getElementById('downloadPdfBtn').addEventListener('click',async function(){
+      const btn=this; const orig=btn.innerHTML;
+      btn.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;animation:spin 1s linear infinite"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg> Generando…';
+      btn.disabled=true;
+      try{
+        const{jsPDF}=window.jspdf; const pdf=new jsPDF('p','mm','a4');
+        const pdfW=210,mg=12,usable=pdfW-mg*2; let y=mg+8;
+        const blocks=Array.from(document.querySelector('.page-content').children).filter(el=>el.tagName!=='SCRIPT');
+        for(const block of blocks){
+          const canvas=await html2canvas(block,{scale:1.5,useCORS:true,backgroundColor:html.getAttribute('data-theme')==='dark'?'#0F1117':'#F4F5F7'});
+          const img=canvas.toDataURL('image/jpeg',.85); const dh=canvas.height*(usable/canvas.width);
+          if(y+dh>297-mg){pdf.addPage();y=mg;}
+          pdf.addImage(img,'JPEG',mg,y,usable,dh); y+=dh+4;
+        }
+        pdf.save('Resultados_NOEL_Eroski_Artea.pdf');
+      }catch(err){console.error(err);alert('Error al generar el PDF.');}
+      finally{btn.innerHTML=orig;btn.disabled=false;}
+    });
+
+    // SCROLL PROGRESS
+    window.addEventListener('scroll',()=>{
+      const ws=document.body.scrollTop||document.documentElement.scrollTop;
+      const h=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+      document.getElementById('scrollProgress').style.width=(ws/h*100)+'%';
+    });
+
+    // RESIZE
+    let rT; window.addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{if(allRows.length>0)render(getFiltered());},250);});
+
+    // INIT
+    document.getElementById('lastUpdate').textContent='Cargando…';
+    fetchData();
+    setInterval(fetchData,24*60*60*1000);
+  </script>
+</body>
+</html>
